@@ -10,7 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { usePathname } from "next/navigation"; // ✅ Added for robust route detection
+import { usePathname } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -29,7 +29,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { Logo } from "@/components/Logo";
 import { ButtonLink } from "@/components/ui";
-import { NAV_LINKS, SITE } from "@/lib/site"; // ✅ Ensure SITE is imported
+import { NAV_LINKS, SITE } from "@/lib/site";
 import { cx } from "@/lib/utils";
 
 /* ───────────────────────── constants ───────────────────────── */
@@ -41,7 +41,6 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input,[tabindex]:not([tabindex
 
 type Product = { label: string; href: string; icon: IconDefinition; desc: string };
 
-// ✅ FIXED: Use relative paths so it works on localhost, preview, and production universally
 const PRODUCTS: Product[] = [
   { label: "Source Code", href: "/#products", icon: faCode, desc: "Premium, reusable boilerplates" },
   { label: "AI Systems", href: "/#products", icon: faBolt, desc: "RAG-powered intelligent workflows" },
@@ -66,11 +65,9 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Smooth-scroll to #id with navbar offset, update URL, move focus for screen readers. */
 function scrollToHash(href: string, instant = false): boolean {
   if (typeof window === "undefined") return false;
   
-  // Handle root/home explicitly
   if (href === "/" || href === "/#home" || href === "#home") {
     window.scrollTo({ top: 0, behavior: instant || reducedMotion() ? "auto" : "smooth" });
     window.history.replaceState(null, "", "/");
@@ -78,10 +75,10 @@ function scrollToHash(href: string, instant = false): boolean {
   }
 
   const behavior: ScrollBehavior = instant || reducedMotion() ? "auto" : "smooth";
-  const id = decodeURIComponent(href.replace(/^.*#/, "")); // handle both "#id" and "/path#id"
+  const id = decodeURIComponent(href.replace(/^.*#/, ""));
   const el = id ? document.getElementById(id) : null;
 
-  if (!el) return false; // Let Next.js handle navigation if it's a different page
+  if (!el) return false;
 
   const top = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;
   window.scrollTo({ top: Math.max(0, top), behavior });
@@ -92,7 +89,6 @@ function scrollToHash(href: string, instant = false): boolean {
   return true;
 }
 
-/** Keeps Tab / Shift+Tab inside `root` (used by the mobile drawer). */
 function trapTab(e: KeyboardEvent | ReactKeyboardEvent, root: HTMLElement | null) {
   if (e.key !== "Tab" || !root) return;
   const nodes = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
@@ -196,7 +192,7 @@ function CommandPalette({
   return (
     <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]">
       <div
-        className="lab-fade absolute inset-0 bg-lab-navy/70 backdrop-blur-sm"
+        className="lab-fade absolute inset-0 bg-lab-navy/80 backdrop-blur-md"
         aria-hidden="true"
         onMouseDown={onClose}
       />
@@ -206,10 +202,13 @@ function CommandPalette({
         aria-modal="true"
         aria-label="Search SOFTWARELABS"
         onKeyDown={onKeyDown}
-        className="lab-pop relative w-full max-w-xl overflow-hidden rounded-xl border border-lab-accent/25 bg-lab-navy/95 shadow-2xl shadow-black/60 backdrop-blur-2xl"
+        className="lab-pop relative w-full max-w-xl overflow-hidden rounded-xl border border-lab-accent/30 bg-lab-navy/95 shadow-2xl shadow-black/60 backdrop-blur-2xl"
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
-          <FontAwesomeIcon icon={faSearch} className="size-3.5 text-lab-accent" />
+        {/* Subtle top glow inside palette */}
+        <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-full max-w-md -translate-x-1/2 bg-lab-accent/10 blur-[80px]" />
+
+        <div className="relative flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
+          <FontAwesomeIcon icon={faSearch} className="size-4 text-lab-accent" />
           <input
             ref={inputRef}
             value={query}
@@ -237,7 +236,7 @@ function CommandPalette({
           id="palette-list"
           role="listbox"
           aria-label="Results"
-          className="max-h-[50vh] overflow-y-auto p-2"
+          className="relative max-h-[50vh] overflow-y-auto p-2"
         >
           {results.length === 0 && (
             <li className="px-3 py-8 text-center text-sm text-lab-ice/50" role="presentation">
@@ -260,8 +259,10 @@ function CommandPalette({
                 onMouseMove={() => i !== index && setIndex(i)}
                 onClick={() => choose(it)}
                 className={cx(
-                  "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors duration-150",
-                  i === index ? "bg-lab-accent/15 text-white" : "text-lab-ice/70"
+                  "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-150",
+                  i === index 
+                    ? "bg-gradient-to-r from-lab-accent/15 to-lab-cyan/5 border border-lab-accent/20 text-white shadow-[0_0_15px_-5px_rgba(129,140,248,0.3)]" 
+                    : "text-lab-ice/70 border border-transparent"
                 )}
               >
                 <span className="grid size-7 shrink-0 place-items-center rounded-md bg-lab-blue/30 text-lab-accent">
@@ -284,9 +285,12 @@ function CommandPalette({
           ))}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 text-[11px] text-lab-ice/40">
+        <div className="flex items-center justify-between border-t border-white/10 px-4 py-2.5 text-[11px] text-lab-ice/40">
           <span className="font-mono">↑↓ move · ↵ open · {modKey}+K toggle</span>
-          <span>Built with chai ☕ in India</span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-lab-success shadow-[0_0_6px_rgba(16,185,129,0.6)]" />
+            Systems Online
+          </span>
         </div>
       </div>
     </div>
@@ -296,7 +300,7 @@ function CommandPalette({
 /* ───────────────────────── navbar ───────────────────────── */
 
 export function Navbar() {
-  const pathname = usePathname(); // ✅ Added for robust route detection
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -331,7 +335,6 @@ export function Navbar() {
     setModKey(/Mac|iPhone|iPad/i.test(navigator.userAgent) ? "⌘" : "Ctrl");
   }, []);
 
-  /* scroll: progress bar, solid state, hide-on-scroll-down / show-on-scroll-up */
   useEffect(() => {
     let lastY = window.scrollY;
     let raf = 0;
@@ -364,7 +367,6 @@ export function Navbar() {
     };
   }, []);
 
-  /* scrollspy: highlight the section sitting in a thin band near the top-middle of the viewport */
   useEffect(() => {
     const els = sectionIds
       .map((id) => document.getElementById(id))
@@ -383,7 +385,6 @@ export function Navbar() {
     return () => io.disconnect();
   }, [sectionIds]);
 
-  /* sliding pill follows hover / keyboard focus, falls back to the active section */
   const targetHref = hoverHref ?? (activeId ? `#${activeId}` : null);
   const measure = useCallback(() => {
     const el = targetHref ? itemRefs.current[targetHref] : null;
@@ -404,7 +405,6 @@ export function Navbar() {
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
 
-  /* deep links: land on the right offset on first load + back/forward hash changes */
   useEffect(() => {
     const onHash = () => scrollToHash(window.location.hash, true);
     let t: number | undefined;
@@ -416,7 +416,6 @@ export function Navbar() {
     };
   }, []);
 
-  /* global shortcuts */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -447,7 +446,6 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open, paletteOpen]);
 
-  /* auto-close drawer when the viewport grows to desktop */
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const onMq = () => mq.matches && setOpen(false);
@@ -455,7 +453,6 @@ export function Navbar() {
     return () => mq.removeEventListener("change", onMq);
   }, []);
 
-  /* scroll lock */
   const lock = open || paletteOpen;
   useEffect(() => {
     if (!lock) return;
@@ -583,7 +580,6 @@ export function Navbar() {
   const solid = scrolled || open;
   const isHidden = hidden && !open && !paletteOpen && !dropdown && !focusIn;
 
-  // ✅ Smart active state: checks both hash (for single page) and pathname (for multi-page like /about)
   const isActiveLink = (href: string) => {
     if (href === "/" || href === "/#home") return pathname === "/";
     if (href.startsWith("/")) return pathname === href.split("#")[0];
@@ -592,17 +588,17 @@ export function Navbar() {
 
   return (
     <>
-      {/* 1 ─ Scroll progress */}
+      {/* 1 ─ Vibrant Scroll progress (Indigo to Cyan gradient) */}
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-lab-navy/50" aria-hidden="true">
         <div
           ref={progressRef}
-          className="relative h-full bg-lab-accent"
+          className="relative h-full bg-gradient-to-r from-lab-accent to-lab-cyan"
           style={{
             width: "0%",
-            boxShadow: "0 0 12px 2px rgba(91,155,213,0.6), 0 0 20px 4px rgba(91,155,213,0.3)",
+            boxShadow: "0 0 12px 2px rgba(129,140,248,0.6), 0 0 20px 4px rgba(34,211,238,0.3)",
           }}
         >
-          <div className="absolute right-0 top-1/2 h-full w-20 -translate-y-1/2 bg-gradient-to-l from-lab-accent/50 to-transparent blur-sm" />
+          <div className="absolute right-0 top-1/2 h-full w-20 -translate-y-1/2 bg-gradient-to-l from-lab-cyan/50 to-transparent blur-sm" />
         </div>
       </div>
 
@@ -611,7 +607,7 @@ export function Navbar() {
         aria-hidden="true"
         onClick={() => setOpen(false)}
         className={cx(
-          "fixed inset-0 z-40 bg-lab-navy/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-40 bg-lab-navy/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0"
         )}
       />
@@ -674,12 +670,12 @@ export function Navbar() {
                 <Logo />
               </a>
 
-              <div className="group hidden cursor-default items-center gap-2 rounded-full border border-lab-accent/20 bg-lab-accent/5 px-2.5 py-1 xl:flex">
+              <div className="group hidden cursor-default items-center gap-2 rounded-full border border-lab-success/20 bg-lab-success/5 px-2.5 py-1 xl:flex">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lab-success opacity-75 motion-reduce:animate-none" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-lab-success shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-lab-accent/80 transition-colors group-hover:text-lab-accent">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-lab-success/80 transition-colors group-hover:text-lab-success">
                   Systems Online
                 </span>
               </div>
@@ -693,9 +689,10 @@ export function Navbar() {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHoverHref(null);
               }}
             >
+              {/* Vibrant Indigo-to-Cyan Sliding Pill */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 rounded-lg bg-lab-accent/10 ring-1 ring-inset ring-lab-accent/20"
+                className="pointer-events-none absolute inset-y-0 rounded-lg bg-gradient-to-r from-lab-accent/15 to-lab-cyan/5 ring-1 ring-inset ring-lab-accent/20"
                 style={{
                   left: pill?.left ?? 0,
                   width: pill?.width ?? 0,
@@ -735,9 +732,11 @@ export function Navbar() {
                         href={l.href}
                         aria-current={isActive ? "page" : undefined}
                         className={cx(
-                          "rounded-lg py-1.5 pl-3.5 text-sm font-medium transition-colors duration-300",
+                          "rounded-lg py-1.5 pl-3.5 text-sm font-medium transition-all duration-300",
                           hasMenu ? "pr-1" : "pr-3.5",
-                          lit ? "text-white" : "text-lab-ice/70",
+                          lit 
+                            ? "text-lab-accent drop-shadow-[0_0_8px_rgba(129,140,248,0.4)]" 
+                            : "text-lab-ice/70 hover:text-lab-ice",
                           FOCUS_RING
                         )}
                       >
@@ -762,7 +761,7 @@ export function Navbar() {
                           }}
                           className={cx(
                             "mr-1 grid size-7 place-items-center rounded-md transition-colors duration-300",
-                            lit ? "text-white" : "text-lab-ice/60",
+                            lit ? "text-lab-accent" : "text-lab-ice/60",
                             FOCUS_RING
                           )}
                         >
@@ -782,7 +781,8 @@ export function Navbar() {
                           onKeyDown={onMenuKey}
                           className="lab-pop relative rounded-xl border border-lab-accent/20 bg-lab-navy/95 p-2 shadow-2xl shadow-black/60 backdrop-blur-2xl"
                         >
-                          <div className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-l border-t border-lab-accent/30 bg-lab-navy/95" />
+                          {/* Glowing Arrow Pointer */}
+                          <div className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-l border-t border-lab-accent/30 bg-lab-navy/95 shadow-[0_0_10px_rgba(129,140,248,0.3)]" />
                           <div className="mb-1 border-b border-white/5 px-3 py-2.5">
                             <p className="font-mono text-[10px] uppercase tracking-widest text-lab-ice/40">
                               Core Offerings
@@ -793,11 +793,11 @@ export function Navbar() {
                               key={item.label}
                               href={item.href}
                               className={cx(
-                                "group/item flex items-start gap-3 rounded-lg p-3 transition-colors duration-200 hover:bg-lab-accent/10 focus-visible:bg-lab-accent/10",
+                                "group/item flex items-start gap-3 rounded-lg p-3 transition-all duration-200 hover:bg-lab-accent/10 focus-visible:bg-lab-accent/10",
                                 FOCUS_RING
                               )}
                             >
-                              <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-lab-blue/30 text-lab-accent transition-all duration-200 group-hover/item:bg-lab-accent group-hover/item:text-lab-navy group-hover/item:shadow-lg group-hover/item:shadow-lab-accent/20">
+                              <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-lab-blue/30 text-lab-accent transition-all duration-200 group-hover/item:bg-gradient-to-br group-hover/item:from-lab-accent group-hover/item:to-lab-cyan group-hover/item:text-lab-navy group-hover/item:shadow-lg group-hover/item:shadow-lab-accent/20">
                                 <FontAwesomeIcon icon={item.icon} className="size-3.5" />
                               </div>
                               <div>
@@ -824,7 +824,7 @@ export function Navbar() {
                 aria-label={`Open search (${modKey} K)`}
                 aria-haspopup="dialog"
                 className={cx(
-                  "group flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-lab-ice/60 transition-all duration-300 hover:border-lab-accent/30 hover:bg-lab-accent/10 hover:text-lab-ice hover:shadow-[0_0_15px_-3px_rgba(91,155,213,0.25)]",
+                  "group flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-lab-ice/60 transition-all duration-300 hover:border-lab-accent/30 hover:bg-lab-accent/10 hover:text-lab-ice hover:shadow-glow-accent",
                   FOCUS_RING
                 )}
               >
@@ -838,7 +838,7 @@ export function Navbar() {
               <a
                 href="/#contact"
                 className={cx(
-                  "rounded-lg px-3.5 py-1.5 text-sm font-medium text-lab-ice/80 transition-all duration-300 hover:bg-white/5 hover:text-white",
+                  "rounded-lg px-3.5 py-1.5 text-sm font-medium text-lab-ice/80 transition-all duration-300 hover:bg-white/5 hover:text-lab-cyan",
                   FOCUS_RING
                 )}
               >
@@ -847,7 +847,7 @@ export function Navbar() {
 
               <ButtonLink
                 href="/#products"
-                className="group relative overflow-hidden !bg-lab-accent !px-4 !py-1.5 font-bold !text-lab-navy shadow-lg shadow-lab-accent/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-lab-accent/40 active:scale-[0.98]"
+                className="group relative overflow-hidden !bg-gradient-to-r !from-lab-accent !to-lab-cyan !px-4 !py-1.5 font-bold !text-lab-navy shadow-glow-accent transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_-5px_rgba(34,211,238,0.5)] active:scale-[0.98]"
               >
                 <span className="relative z-10 flex items-center gap-1.5 text-xs uppercase tracking-wide">
                   Explore
@@ -916,7 +916,7 @@ export function Navbar() {
             "absolute left-4 right-4 top-[calc(100%+8px)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl border border-lab-accent/20 bg-lab-navy/95 p-5 shadow-2xl shadow-black/60 backdrop-blur-3xl transition-all duration-300 sm:left-6 sm:right-6 lg:hidden",
             open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0"
           )}
-          style={{ backgroundImage: "radial-gradient(circle at 50% 0%, rgba(91,155,213,0.15), transparent 70%)" }}
+          style={{ backgroundImage: "radial-gradient(circle at 50% 0%, rgba(129,140,248,0.15), rgba(34,211,238,0.05), transparent 70%)" }}
         >
           <button
             type="button"
@@ -957,7 +957,7 @@ export function Navbar() {
                         <span
                           className={cx(
                             "size-1.5 rounded-full transition-all duration-300",
-                            isActive ? "bg-lab-accent shadow-[0_0_8px_rgba(91,155,213,0.8)]" : "bg-white/15"
+                            isActive ? "bg-lab-accent shadow-[0_0_8px_rgba(129,140,248,0.8)]" : "bg-white/15"
                           )}
                         />
                         {l.label}
@@ -965,7 +965,7 @@ export function Navbar() {
                       {!hasMenu && (
                         <FontAwesomeIcon
                           icon={faArrowRight}
-                          className="size-4 opacity-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100"
+                          className="size-4 opacity-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100 group-hover:text-lab-cyan"
                         />
                       )}
                     </a>
@@ -1030,7 +1030,7 @@ export function Navbar() {
             )}
             style={{ transitionDelay: open ? `${NAV_LINKS.length * 60 + 160}ms` : "0ms" }}
           >
-            <ButtonLink href="/#products" className="w-full justify-center !py-2.5 text-sm shadow-lg shadow-lab-accent/20">
+            <ButtonLink href="/#products" className="w-full justify-center !py-2.5 text-sm shadow-glow-accent">
               Explore Products
             </ButtonLink>
             <ButtonLink href="/#contact" variant="secondary" className="w-full justify-center !py-2.5 text-sm">
@@ -1039,9 +1039,9 @@ export function Navbar() {
           </div>
 
           <p className="mt-8 flex items-center gap-1 font-mono text-[10px] text-lab-ice/40">
-            <span className="text-lab-accent">softwarelabs@build</span>:<span className="text-lab-accent/70">~</span>$ code.
+            <span className="text-lab-accent">softwarelabs@build</span>:<span className="text-lab-cyan">~</span>$ code.
             build. ship.
-            <span className="ml-1 inline-block size-1.5 animate-pulse rounded-sm bg-lab-accent align-middle shadow-[0_0_8px_rgba(91,155,213,0.8)] motion-reduce:animate-none" />
+            <span className="ml-1 inline-block size-1.5 animate-pulse rounded-sm bg-lab-accent align-middle shadow-[0_0_8px_rgba(129,140,248,0.8)] motion-reduce:animate-none" />
           </p>
         </div>
       </header>
