@@ -9,6 +9,10 @@ import {
   faChevronDown,
   faCopy,
   faEnvelope,
+  faTerminal,
+  faBolt,
+  faServer,
+  faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faDribbble,
@@ -28,13 +32,14 @@ const NAV_OFFSET = 88;
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lab-accent/60";
 
+// Each social gets its brand color on hover for a vibrant, authentic feel
 const SOCIALS = [
-  { icon: faGithub, href: SITE.socials.github, label: "GitHub" },
-  { icon: faLinkedin, href: SITE.socials.linkedin, label: "LinkedIn" },
-  { icon: faXTwitter, href: SITE.socials.twitter, label: "X (Twitter)" },
-  { icon: faInstagram, href: SITE.socials.instagram, label: "Instagram" },
-  { icon: faDribbble, href: SITE.socials.dribbble, label: "Dribbble" },
-  { icon: faEnvelope, href: `mailto:${SITE.email}`, label: "Email" },
+  { icon: faGithub, href: SITE.socials.github, label: "GitHub", hoverColor: "hover:text-white hover:border-white/40 hover:shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]" },
+  { icon: faLinkedin, href: SITE.socials.linkedin, label: "LinkedIn", hoverColor: "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:shadow-[0_0_15px_-3px_rgba(10,102,194,0.4)]" },
+  { icon: faXTwitter, href: SITE.socials.twitter, label: "X (Twitter)", hoverColor: "hover:text-white hover:border-white/40 hover:shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]" },
+  { icon: faInstagram, href: SITE.socials.instagram, label: "Instagram", hoverColor: "hover:text-[#E1306C] hover:border-[#E1306C]/40 hover:shadow-[0_0_15px_-3px_rgba(225,48,108,0.4)]" },
+  { icon: faDribbble, href: SITE.socials.dribbble, label: "Dribbble", hoverColor: "hover:text-[#EA4C89] hover:border-[#EA4C89]/40 hover:shadow-[0_0_15px_-3px_rgba(234,76,137,0.4)]" },
+  { icon: faEnvelope, href: `mailto:${SITE.email}`, label: "Email", hoverColor: "hover:text-lab-cyan hover:border-lab-cyan/40 hover:shadow-[0_0_15px_-3px_rgba(34,211,238,0.4)]" },
 ];
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,7 +67,7 @@ function jumpTo(href: string): boolean {
 
 /* ───────────────────────── small pieces ───────────────────────── */
 
-/** Back-to-top button whose ring fills as you scroll (written straight to the DOM, no re-renders). */
+/** Back-to-top button with vibrant indigo/cyan ring that fills as you scroll. */
 function BackToTop({ className }: { className?: string }) {
   const ringRef = useRef<SVGCircleElement>(null);
 
@@ -89,7 +94,7 @@ function BackToTop({ className }: { className?: string }) {
     <a
       href="#home"
       className={cx(
-        "group/btn inline-flex items-center gap-2.5 rounded-lg border border-lab-accent/15 bg-lab-blue/20 py-1.5 pl-2 pr-3.5 text-[12px] font-medium text-lab-ice/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-lab-accent/40 hover:bg-lab-accent/10 hover:text-lab-ice",
+        "group/btn inline-flex items-center gap-2.5 rounded-lg border border-lab-accent/20 bg-lab-blue/20 py-1.5 pl-2 pr-3.5 text-[12px] font-medium text-lab-ice/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-lab-accent/50 hover:bg-lab-accent/10 hover:text-lab-ice hover:shadow-glow-accent",
         FOCUS_RING,
         className
       )}
@@ -103,17 +108,23 @@ function BackToTop({ className }: { className?: string }) {
             cy="12"
             r="10"
             fill="none"
-            stroke="rgb(91,155,213)"
-            strokeWidth="1.5"
+            stroke="url(#ring-gradient)"
+            strokeWidth="2"
             strokeLinecap="round"
             pathLength={1}
             strokeDasharray={1}
             strokeDashoffset={1}
           />
+          <defs>
+            <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#818cf8" />
+              <stop offset="100%" stopColor="#22d3ee" />
+            </linearGradient>
+          </defs>
         </svg>
         <FontAwesomeIcon
           icon={faArrowUp}
-          className="size-2.5 text-lab-accent transition-transform duration-300 group-hover/btn:-translate-y-0.5"
+          className="size-2.5 text-lab-accent transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:text-lab-cyan"
         />
       </span>
       Back to top
@@ -144,7 +155,7 @@ function CopyEmail({ className }: { className?: string }) {
       type="button"
       onClick={copy}
       className={cx(
-        "group inline-flex items-center gap-3 rounded-lg border border-lab-accent/25 bg-lab-accent/5 px-4 py-2.5 font-mono text-sm text-lab-ice transition-all duration-300 hover:border-lab-accent/50 hover:bg-lab-accent/10 hover:shadow-[0_0_20px_-4px_rgba(91,155,213,0.4)]",
+        "group inline-flex items-center gap-3 rounded-lg border border-lab-accent/25 bg-gradient-to-r from-lab-accent/5 to-lab-cyan/5 px-4 py-2.5 font-mono text-sm text-lab-ice transition-all duration-300 hover:border-lab-accent/50 hover:from-lab-accent/10 hover:to-lab-cyan/10 hover:shadow-[0_0_25px_-4px_rgba(129,155,248,0.4)]",
         FOCUS_RING,
         className
       )}
@@ -152,7 +163,7 @@ function CopyEmail({ className }: { className?: string }) {
       <span className="truncate">{SITE.email}</span>
       <FontAwesomeIcon
         icon={copied ? faCheck : faCopy}
-        className={cx("size-3.5 shrink-0", copied ? "text-emerald-400" : "text-lab-accent")}
+        className={cx("size-3.5 shrink-0 transition-all duration-300", copied ? "text-lab-success" : "text-lab-accent group-hover:text-lab-cyan")}
       />
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? "Email copied" : "Copy email address"}
@@ -174,7 +185,8 @@ function SocialRow({ className, size = "size-9" }: { className?: string; size?: 
             rel={external ? "noopener noreferrer" : undefined}
             aria-label={external ? `${s.label} (opens in new tab)` : s.label}
             className={cx(
-              "group flex items-center justify-center rounded-lg border border-lab-accent/15 bg-lab-blue/20 text-lab-ice/60 transition-all duration-300 hover:-translate-y-0.5 hover:border-lab-accent/40 hover:bg-lab-accent/10 hover:text-lab-accent hover:shadow-[0_0_15px_-3px_rgba(91,155,213,0.4)]",
+              "group flex items-center justify-center rounded-lg border border-lab-accent/15 bg-lab-blue/20 text-lab-ice/60 transition-all duration-300 hover:-translate-y-0.5 hover:bg-lab-accent/5",
+              s.hoverColor,
               size,
               FOCUS_RING
             )}
@@ -187,13 +199,30 @@ function SocialRow({ className, size = "size-9" }: { className?: string; size?: 
   );
 }
 
+/** Terminal-style signature block with blinking cursor. */
+function TerminalSignature({ className }: { className?: string }) {
+  return (
+    <div className={cx("flex items-center gap-2 font-mono text-[11px] text-lab-ice/40", className)}>
+      <FontAwesomeIcon icon={faTerminal} className="size-3 text-lab-accent" />
+      <span className="text-lab-accent">softwarelabs</span>
+      <span className="text-lab-ice/30">@</span>
+      <span className="text-lab-cyan">build</span>
+      <span className="text-lab-ice/30">:</span>
+      <span className="text-lab-cyan">~</span>
+      <span className="text-lab-ice/30">$</span>
+      <span className="text-lab-ice/60">echo "Built with chai ☕ in India"</span>
+      <span className="ml-1 inline-block size-1.5 rounded-sm bg-lab-accent animate-blink shadow-[0_0_8px_rgba(129,140,248,0.8)]" />
+    </div>
+  );
+}
+
 function AuthorCredit({ className }: { className?: string }) {
   return (
     <div className={className}>
       <div className="mb-2 flex items-center gap-2">
         <span className="relative flex size-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-          <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lab-success opacity-60 motion-reduce:animate-none" />
+          <span className="relative inline-flex size-2 rounded-full bg-lab-success shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
         </span>
         <p className="font-mono text-[10px] uppercase tracking-widest text-lab-ice/40">Built by</p>
       </div>
@@ -202,14 +231,14 @@ function AuthorCredit({ className }: { className?: string }) {
         target="_blank"
         rel="noopener noreferrer"
         className={cx(
-          "inline-block rounded text-base font-semibold text-lab-ice/90 transition-all duration-300 hover:translate-x-0.5 hover:text-lab-accent",
+          "inline-block rounded text-base font-semibold text-lab-ice/90 transition-all duration-300 hover:translate-x-0.5 hover:text-lab-accent hover:shadow-[0_0_15px_-3px_rgba(129,140,248,0.4)]",
           FOCUS_RING
         )}
       >
         {SITE.authorName}
         <span className="sr-only"> (opens in new tab)</span>
       </a>
-      <p className="mt-1 font-mono text-[11px] text-lab-accent/60">{SITE.authorHandle}</p>
+      <p className="mt-1 font-mono text-[11px] text-lab-cyan/70">{SITE.authorHandle}</p>
     </div>
   );
 }
@@ -230,16 +259,45 @@ function LegalLinks() {
   );
 }
 
+/** Live system status indicator. */
+function SystemStatus() {
+  return (
+    <div className="flex items-center gap-4 text-[11px] font-mono text-lab-ice/40">
+      <div className="flex items-center gap-1.5">
+        <span className="relative flex size-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lab-success opacity-75" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-lab-success" />
+        </span>
+        <span className="text-lab-success/80">Systems Online</span>
+      </div>
+      <span className="text-lab-accent/30">·</span>
+      <div className="flex items-center gap-1.5">
+        <FontAwesomeIcon icon={faShieldHalved} className="size-2.5 text-lab-cyan/60" />
+        <span className="text-lab-cyan/70">Secure</span>
+      </div>
+      <span className="text-lab-accent/30">·</span>
+      <div className="flex items-center gap-1.5">
+        <FontAwesomeIcon icon={faBolt} className="size-2.5 text-lab-warning/60" />
+        <span className="text-lab-warning/70">Fast</span>
+      </div>
+    </div>
+  );
+}
+
 /* ───────────────────────── desktop footer (lg+) ───────────────────────── */
 
 function DesktopFooter() {
   return (
     <div className="hidden lg:block">
-      {/* contact band */}
-      <div className="flex items-end justify-between gap-10 border-b border-lab-accent/10 pb-12">
-        <div>
+      {/* Vibrant contact band */}
+      <div className="relative flex items-end justify-between gap-10 border-b border-lab-accent/10 pb-12">
+        {/* Subtle gradient glow behind the band */}
+        <div className="pointer-events-none absolute inset-x-0 -top-20 h-40 bg-gradient-to-b from-lab-accent/5 to-transparent blur-2xl" />
+        
+        <div className="relative">
           <p className="max-w-xl text-3xl font-semibold leading-tight tracking-tight text-lab-ice">
-            Got something to build? Let’s ship it together.
+            Got something to build?{" "}
+            <span className="text-gradient-vibrant">Let's ship it together.</span>
           </p>
           <p className="mt-3 text-sm text-lab-ice/50">Tap the address to copy it, or write to us directly.</p>
         </div>
@@ -264,7 +322,7 @@ function DesktopFooter() {
           {FOOTER_COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title} className="group/column">
               <p className="mb-5 flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-lab-accent/80">
-                <span className="size-1.5 rounded-full bg-lab-accent/60 transition-all duration-300 group-hover/column:scale-150 group-hover/column:bg-lab-accent" />
+                <span className="size-1.5 rounded-full bg-lab-accent/60 transition-all duration-300 group-hover/column:scale-150 group-hover/column:bg-lab-cyan group-hover/column:shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
                 {col.title}
               </p>
               <ul className="space-y-3">
@@ -286,7 +344,7 @@ function DesktopFooter() {
                           <FontAwesomeIcon
                             icon={faArrowRight}
                             aria-hidden
-                            className="relative size-2.5 -translate-x-1 -rotate-45 opacity-0 transition-all duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100"
+                            className="relative size-2.5 -translate-x-1 -rotate-45 opacity-0 transition-all duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100 group-hover/link:text-lab-cyan"
                           />
                           <span className="sr-only">(opens in new tab)</span>
                         </>
@@ -302,22 +360,29 @@ function DesktopFooter() {
 
       {/* bottom bar */}
       <div className="mt-16 flex items-center justify-between border-t border-lab-accent/10 pt-8 text-xs text-lab-ice/40">
-        <p className="flex items-center gap-2.5">
-          <span className="size-1.5 rounded-full bg-lab-accent/60" />© {SITE.year} {SITE.name}. All rights reserved.
-          <span className="text-lab-ice/30">· Built with chai ☕ in India</span>
-        </p>
-        <div className="flex items-center gap-6">
-          <LegalLinks />
-          <BackToTop />
+        <div className="flex flex-col gap-2">
+          <p className="flex items-center gap-2.5">
+            <span className="size-1.5 rounded-full bg-lab-accent/60" />© {SITE.year} {SITE.name}. All rights reserved.
+          </p>
+          <TerminalSignature />
+        </div>
+        <div className="flex flex-col items-end gap-3">
+          <SystemStatus />
+          <div className="flex items-center gap-6">
+            <LegalLinks />
+            <BackToTop />
+          </div>
         </div>
       </div>
 
-      {/* oversized wordmark: the one loud thing in the footer */}
+      {/* Oversized glowing wordmark */}
       <p
         aria-hidden="true"
-        className="pointer-events-none -mb-6 mt-10 select-none bg-gradient-to-b from-lab-accent/25 to-transparent bg-clip-text text-center font-mono text-[clamp(3rem,12.5vw,12rem)] font-bold leading-[0.85] tracking-tighter text-transparent"
+        className="pointer-events-none -mb-6 mt-10 select-none text-center font-mono text-[clamp(3rem,12.5vw,12rem)] font-bold leading-[0.85] tracking-tighter"
       >
-        SOFTWARELABS
+        <span className="bg-gradient-to-b from-lab-accent/30 via-lab-cyan/15 to-transparent bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(129,140,248,0.2)]">
+          SOFTWARELABS
+        </span>
       </p>
     </div>
   );
@@ -404,6 +469,7 @@ function MobileFooter() {
       <AuthorCredit className="mt-8" />
 
       <div className="mt-8 flex flex-col gap-5 border-t border-lab-accent/10 pt-6 text-xs text-lab-ice/40">
+        <SystemStatus />
         <div className="flex items-center justify-between">
           <LegalLinks />
           <BackToTop />
@@ -412,9 +478,9 @@ function MobileFooter() {
           <span className="size-1.5 shrink-0 rounded-full bg-lab-accent/60" />
           <span>
             © {SITE.year} {SITE.name}. All rights reserved.
-            <span className="block text-lab-ice/30">Built with chai ☕ in India</span>
           </span>
         </p>
+        <TerminalSignature className="mt-2" />
       </div>
     </div>
   );
@@ -423,7 +489,6 @@ function MobileFooter() {
 /* ───────────────────────── footer ───────────────────────── */
 
 export function Footer() {
-  /* footer anchors get the same offset-aware smooth scroll as the navbar */
   const onClick = (e: ReactMouseEvent<HTMLElement>) => {
     const a = (e.target as HTMLElement).closest("a");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -433,18 +498,39 @@ export function Footer() {
 
   return (
     <footer onClick={onClick} className="relative overflow-hidden bg-lab-navy pb-10 pt-16 lg:pt-20">
+      {/* Animated mesh gradient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-mesh-vibrant opacity-60"
+      />
+
+      {/* Technical grid overlay */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:40px_40px]"
         style={{ maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)" }}
       />
+
+      {/* Animated gradient top border */}
       <div
         aria-hidden="true"
-        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-lab-accent/50 to-transparent"
+        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-lab-accent to-transparent"
+        style={{
+          backgroundSize: "200% 100%",
+          animation: "drift 8s ease-in-out infinite",
+        }}
       />
+
+      {/* Ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-40 w-full max-w-4xl -translate-x-1/2 bg-lab-accent/5 blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-0 h-40 w-full max-w-4xl -translate-x-1/2 bg-gradient-to-b from-lab-accent/10 to-transparent blur-[120px]"
+      />
+
+      {/* Secondary cyan glow on the right */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-20 h-32 w-64 bg-lab-cyan/5 blur-[100px]"
       />
 
       <Container className="relative z-10">
