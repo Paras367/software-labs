@@ -293,10 +293,10 @@ export function ProductStore() {
 
                     {/* Title & Tagline */}
                     <h3 className={`text-xl font-bold mb-1 transition-colors duration-300 ${
-                      p.badges.includes("New") ? "text-emerald-300 group-hover:text-emerald-200" :
-                      p.badges.includes("Featured") ? "text-lab-accent group-hover:text-white" :
-                      "text-lab-ice group-hover:text-lab-accent"
-                    }`}>
+  p.badges.includes("New") ? "text-emerald-300 group-hover:text-emerald-200" :
+  p.badges.includes("Production Ready") ? "text-lab-accent group-hover:text-white" :
+  "text-lab-ice group-hover:text-lab-accent"
+}`}>
                       {p.name}
                     </h3>
                     <p className="text-sm text-lab-ice/60 mb-4 line-clamp-2">
