@@ -32,16 +32,22 @@ const BASE =
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-lab-accent text-lab-navy shadow-[0_0_20px_-5px_rgba(99,102,241,0.6)] hover:shadow-[0_0_30px_-5px_rgba(99,102,241,0.9)] " +
-    // Premium Shine Effect
-    "before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent " +
+    // Vibrant multi-color gradient: Emerald → Cyan → Purple → Rose
+    "bg-gradient-to-r from-emerald-400 via-lab-accent to-rose-500 text-lab-navy " +
+    // Layered glow: green on left, rose on right
+    "shadow-[0_0_20px_-5px_rgba(16,185,129,0.5),0_0_20px_-5px_rgba(244,63,94,0.4)] " +
+    "hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.7),0_0_30px_-5px_rgba(244,63,94,0.6)] " +
+    // Premium Shine Effect (white sweep)
+    "before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/50 before:to-transparent " +
     "before:transition-transform before:duration-700 before:ease-out hover:before:translate-x-full " +
     // Inner Ring on Hover
-    "after:absolute after:inset-0 after:rounded-lg after:ring-1 after:ring-inset after:ring-white/0 after:transition-all after:duration-300 hover:after:ring-white/40",
+    "after:absolute after:inset-0 after:rounded-lg after:ring-1 after:ring-inset after:ring-white/0 after:transition-all after:duration-300 hover:after:ring-white/50",
   
   secondary:
+    // Subtle green-to-rose border gradient feel via layered shadows
     "border border-lab-accent/30 bg-lab-blue/20 text-lab-ice backdrop-blur-md " +
-    "hover:border-lab-accent/60 hover:bg-lab-accent/10 hover:text-lab-accent hover:shadow-[0_0_20px_-5px_rgba(99,102,241,0.3)]",
+    "hover:border-emerald-400/50 hover:bg-gradient-to-r hover:from-emerald-500/5 hover:via-lab-accent/5 hover:to-rose-500/5 " +
+    "hover:text-lab-ice hover:shadow-[0_0_20px_-5px_rgba(16,185,129,0.3),0_0_20px_-5px_rgba(244,63,94,0.2)]",
   
   dark: 
     "bg-lab-navy text-lab-ice border border-white/10 " +
@@ -107,18 +113,25 @@ export function SectionHeading({
   
   return (
     <header className={cx("max-w-3xl relative", className)} data-reveal>
-      {/* Terminal-style Path Indicator */}
+      {/* Terminal-style Path Indicator with Green Accent */}
       <div className="flex items-center gap-3 mb-6">
-        <span className={cx("h-px w-8 transition-all duration-500", light ? "bg-lab-blue/40" : "bg-lab-accent/40")} />
-        <p className={cx("font-mono text-xs uppercase tracking-widest flex items-center gap-2", light ? "text-lab-blue" : "text-lab-accent")}>
-          <span className="text-lab-accent/50 font-bold">➜</span>
-          <span className={cx("size-1.5 rounded-full animate-pulse shadow-[0_0_8px_currentColor]", light ? "bg-lab-blue text-lab-blue" : "bg-lab-accent text-lab-accent")} />
+        <span className={cx("h-px w-8 transition-all duration-500", light ? "bg-lab-blue/40" : "bg-gradient-to-r from-emerald-400/60 to-lab-accent/60")} />
+        <p className={cx("font-mono text-xs uppercase tracking-widest flex items-center gap-2", light ? "text-lab-blue" : "text-lab-ice/80")}>
+          {/* Green terminal arrow for that "success/active" feel */}
+          <span className="text-emerald-400 font-bold drop-shadow-[0_0_6px_rgba(16,185,129,0.6)]">➜</span>
+          {/* Pulsing dot with multi-color glow */}
+          <span className={cx(
+            "size-1.5 rounded-full animate-pulse",
+            light 
+              ? "bg-lab-blue shadow-[0_0_8px_currentColor]" 
+              : "bg-gradient-to-r from-emerald-400 to-rose-400 shadow-[0_0_8px_rgba(16,185,129,0.6),0_0_8px_rgba(244,63,94,0.4)]"
+          )} />
           <span className="opacity-60">~/</span>
-          <span className="font-semibold">{path}</span>
+          <span className="font-semibold bg-gradient-to-r from-lab-accent to-rose-400 bg-clip-text text-transparent">{path}</span>
         </p>
       </div>
       
-      {/* Main Heading with Gradient Text */}
+      {/* Main Heading with Multi-Color Gradient Text */}
       <h2
         className={cx(
           "text-[clamp(2rem,5.2vw,3.75rem)] font-extrabold uppercase leading-[0.95] tracking-tight",
@@ -133,7 +146,8 @@ export function SectionHeading({
               i === lines.length - 1 && "bg-clip-text text-transparent",
               i === lines.length - 1 && (light 
                 ? "bg-gradient-to-r from-lab-navy to-lab-navy/60" 
-                : "bg-gradient-to-r from-lab-ice via-lab-ice to-lab-accent"
+                // Emerald → Cyan → Purple → Rose gradient for the last line
+                : "bg-gradient-to-r from-emerald-300 via-lab-accent via-purple-400 to-rose-400"
               )
             )}
           >
@@ -157,15 +171,18 @@ export function SectionHeading({
 /* -------------------------------------------------------------------------- */
 
 /** 
- * Blinking terminal block cursor. 
- * Uses Tailwind's built-in animate-pulse to avoid server-side build crashes.
+ * Blinking terminal block cursor with multi-color glow (green → cyan → purple → rose).
  */
 export function Cursor({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
       className={cx(
-        "ml-1 inline-block h-[1.1em] w-[0.6em] translate-y-[0.15em] rounded-[1px] bg-lab-accent animate-pulse shadow-[0_0_12px_2px_rgba(99,102,241,0.6)]",
+        "ml-1 inline-block h-[1.1em] w-[0.6em] translate-y-[0.15em] rounded-[1px] animate-pulse",
+        // Gradient background from emerald to rose
+        "bg-gradient-to-b from-emerald-400 via-lab-accent to-rose-500",
+        // Multi-color layered glow
+        "shadow-[0_0_12px_2px_rgba(16,185,129,0.6),0_0_12px_2px_rgba(129,140,248,0.4),0_0_12px_2px_rgba(244,63,94,0.5)]",
         className
       )}
     />
