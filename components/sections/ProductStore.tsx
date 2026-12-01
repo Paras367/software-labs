@@ -11,7 +11,7 @@ import {
   faSort,
   faSearch,
   faCode,
-  faSparkles,
+  faWandSparkles,  
   faBoxOpen,
   faRotateRight
 } from "@fortawesome/free-solid-svg-icons";
@@ -377,7 +377,7 @@ export function ProductStore() {
             <div className="absolute inset-0 pointer-events-none">
               <FontAwesomeIcon icon={faBoxOpen} className="absolute top-1/4 left-1/4 size-16 text-lab-accent/5 animate-[float_6s_ease-in-out_infinite]" />
               <FontAwesomeIcon icon={faCode} className="absolute bottom-1/4 right-1/4 size-12 text-rose-400/5 animate-[float_8s_ease-in-out_infinite_1s]" />
-              <FontAwesomeIcon icon={faSparkles} className="absolute top-1/3 right-1/3 size-10 text-emerald-400/5 animate-[float_7s_ease-in-out_infinite_2s]" />
+              <FontAwesomeIcon icon={faWandSparkles} className="absolute top-1/3 right-1/3 size-10 text-emerald-400/5 animate-[float_7s_ease-in-out_infinite_2s]" />
             </div>
             
             <div className="relative z-10">
