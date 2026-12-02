@@ -60,7 +60,6 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   category: "technology",
   classification: "Software Development",
-  // robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   keywords: [
     "software development company",
     "source code marketplace",
@@ -139,14 +138,11 @@ export const metadata: Metadata = {
     canonical: SITE.url,
   },
   other: {
-    // Security & performance hints
     "X-UA-Compatible": "IE=edge",
-    // Additional structured hints
     "geo.region": "IN-PB",
     "geo.placename": "Chandigarh",
     "geo.position": "30.7333;76.7794",
     "ICBM": "30.7333, 76.7794",
-    // Copyright
     copyright: `© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.`,
   },
 };
@@ -171,6 +167,7 @@ const organizationSchema = {
     SITE.socials?.github,
     SITE.socials?.linkedin,
     SITE.socials?.twitter,
+    "https://www.instagram.com/official_parasd1", // ✅ Added Instagram
   ].filter(Boolean),
   address: {
     "@type": "PostalAddress",
@@ -241,7 +238,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               transition-duration: 0.01ms !important;
             }
           }
-          /* Hide content until fonts load to prevent layout shift */
           .font-loading { visibility: hidden; }
           .font-loaded { visibility: visible; }
         `}</style>
@@ -270,18 +266,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
 
-        {/* ── Top loading progress bar ── */}
-        <div
-          id="page-loader"
-          className="fixed inset-x-0 top-0 z-[200] h-[2px] bg-lab-accent/20 pointer-events-none"
-          aria-hidden="true"
-        >
-          <div
-            className="h-full bg-gradient-to-r from-cyan-400 via-lab-accent to-rose-400 transition-all duration-300"
-            style={{ width: "0%" }}
-          />
-        </div>
-
         {/* ── JS detection flag (runs before any content renders) ── */}
         <Script id="js-flag" strategy="beforeInteractive">
           {`
@@ -303,28 +287,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '%c👋 Curious developer? Reach out at ' + '${SITE.email}',
               'color: #22d3ee; font-size: 12px; font-style: italic;'
             );
-          `}
-        </Script>
-
-        {/* ── Page loader script ── */}
-        <Script id="page-loader" strategy="afterInteractive">
-          {`
-            (function() {
-              const loader = document.getElementById('page-loader');
-              if (!loader) return;
-              const bar = loader.querySelector('div');
-              let progress = 0;
-              const interval = setInterval(() => {
-                progress += Math.random() * 15;
-                if (progress > 90) { clearInterval(interval); return; }
-                bar.style.width = progress + '%';
-              }, 100);
-              window.addEventListener('load', () => {
-                bar.style.width = '100%';
-                setTimeout(() => { loader.style.opacity = '0'; }, 300);
-                setTimeout(() => { loader.remove(); }, 600);
-              });
-            })();
+            console.log(
+              '%c📸 Follow on Instagram: @official_parasd1',
+              'color: #E1306C; font-size: 12px; font-weight: bold;'
+            );
           `}
         </Script>
 
