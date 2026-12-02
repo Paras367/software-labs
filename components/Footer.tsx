@@ -525,37 +525,41 @@ function DesktopFooter() {
         </div>
       </div>
 
-      {/* ── FIXED: Oversized glowing wordmark (now actually visible) ── */}
-      <div className="relative -mb-4 mt-12 overflow-hidden">
-        {/* Subtle gradient backdrop behind wordmark */}
-        <div className="absolute inset-0 bg-gradient-to-b from-lab-accent/5 via-transparent to-transparent blur-2xl pointer-events-none" />
+      {/* ── FIXED: Oversized glowing wordmark (visible on mobile + animated gradient) ── */}
+<div className="relative -mb-4 mt-12">
+  {/* Subtle gradient backdrop behind wordmark */}
+  <div className="absolute inset-0 bg-gradient-to-b from-lab-accent/5 via-transparent to-transparent blur-2xl pointer-events-none" />
 
-        <p
-          aria-hidden="true"
-          className="relative select-none text-center font-mono text-[clamp(3rem,12.5vw,12rem)] font-black leading-[0.85] tracking-tighter"
-        >
-          {/* Solid outline layer for visibility */}
-          <span
-            className="absolute inset-0 bg-clip-text text-transparent"
-            style={{
-              WebkitTextStroke: "2px rgba(129, 140, 248, 0.25)",
-              color: "transparent",
-            }}
-          >
-            SOFTWARELABS
-          </span>
+  <p
+    aria-hidden="true"
+    // Fixed: smaller min size + responsive tracking so "S" never clips on mobile
+    className="relative select-none text-center font-mono text-[clamp(2.25rem,11vw,12rem)] font-black leading-[0.85] tracking-tight sm:tracking-tighter"
+  >
+    {/* Solid outline layer for visibility */}
+    <span
+      className="absolute inset-0 bg-clip-text text-transparent"
+      style={{
+        WebkitTextStroke: "2px rgba(129, 140, 248, 0.25)",
+        color: "transparent",
+      }}
+    >
+      SOFTWARELABS
+    </span>
 
-          {/* Main gradient text — BRIGHTER than before */}
-          <span
-            className="relative bg-gradient-to-b from-white/60 via-lab-accent/70 to-lab-cyan/50 bg-clip-text text-transparent"
-            style={{
-              filter: "drop-shadow(0 0 60px rgba(129,140,248,0.4)) drop-shadow(0 0 30px rgba(34,211,238,0.2))",
-            }}
-          >
-            SOFTWARELABS
-          </span>
-        </p>
-      </div>
+    {/* Animated gradient text — shifts through indigo → cyan → rose → white */}
+    <span
+      className="relative bg-clip-text text-transparent bg-[length:200%_200%] animate-wordmark-gradient"
+      style={{
+        backgroundImage:
+          "linear-gradient(135deg, #ffffff 0%, #818cf8 25%, #22d3ee 50%, #f43f5e 75%, #ffffff 100%)",
+        filter:
+          "drop-shadow(0 0 60px rgba(129,140,248,0.4)) drop-shadow(0 0 30px rgba(34,211,238,0.2))",
+      }}
+    >
+      SOFTWARELABS
+    </span>
+  </p>
+</div>
     </div>
   );
 }
@@ -681,26 +685,30 @@ function MobileFooter() {
         <TerminalSignature className="mt-2" />
       </div>
 
-      {/* Mobile wordmark */}
-      <div className="relative -mb-4 mt-10 overflow-hidden">
-        <p
-          aria-hidden="true"
-          className="relative select-none text-center font-mono text-[clamp(2.5rem,15vw,6rem)] font-black leading-[0.85] tracking-tighter"
-        >
-          <span
-            className="absolute inset-0 bg-clip-text text-transparent"
-            style={{ WebkitTextStroke: "1.5px rgba(129, 140, 248, 0.2)", color: "transparent" }}
-          >
-            SOFTWARELABS
-          </span>
-          <span
-            className="relative bg-gradient-to-b from-white/50 via-lab-accent/60 to-lab-cyan/40 bg-clip-text text-transparent"
-            style={{ filter: "drop-shadow(0 0 40px rgba(129,140,248,0.3))" }}
-          >
-            SOFTWARELABS
-          </span>
-        </p>
-      </div>
+      {/* Mobile wordmark — also fixed + animated */}
+<div className="relative -mb-4 mt-10">
+  <p
+    aria-hidden="true"
+    className="relative select-none text-center font-mono text-[clamp(2rem,14vw,5rem)] font-black leading-[0.85] tracking-tight"
+  >
+    <span
+      className="absolute inset-0 bg-clip-text text-transparent"
+      style={{ WebkitTextStroke: "1.5px rgba(129, 140, 248, 0.2)", color: "transparent" }}
+    >
+      SOFTWARELABS
+    </span>
+    <span
+      className="relative bg-clip-text text-transparent bg-[length:200%_200%] animate-wordmark-gradient"
+      style={{
+        backgroundImage:
+          "linear-gradient(135deg, #ffffff 0%, #818cf8 25%, #22d3ee 50%, #f43f5e 75%, #ffffff 100%)",
+        filter: "drop-shadow(0 0 40px rgba(129,140,248,0.3))",
+      }}
+    >
+      SOFTWARELABS
+    </span>
+  </p>
+</div>
     </div>
   );
 }
@@ -753,6 +761,21 @@ export function Footer() {
           50% { background-position: 100% 50%; }
         }
       `}</style>
+
+      <style>{`
+  @keyframes drift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes wordmark-gradient {
+    0%   { background-position:   0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position:   0% 50%; }
+  }
+  .animate-wordmark-gradient {
+    animation: wordmark-gradient 10s ease infinite;
+  }
+`}</style>
     </footer>
   );
 }
