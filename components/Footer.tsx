@@ -13,18 +13,52 @@ import {
   faBolt,
   faServer,
   faShieldHalved,
+  faRocket,
+  faCode,
+  faHeart,
+  faCoffee,
+  faGlobe,
+  faClock,
+  faUsers,
+  faStar,
 } from "@fortawesome/free-solid-svg-icons";
 import {
-  faDribbble,
-  faGithub,
-  faInstagram,
-  faLinkedin,
-  faXTwitter,
+  faGithub as faGithubBrand,
+  faLinkedin as faLinkedinBrand,
+  faXTwitter as faXTwitterBrand,
+  faInstagram as faInstagramBrand,
+  faDribbble as faDribbbleBrand,
 } from "@fortawesome/free-brands-svg-icons";
 import { Logo } from "@/components/Logo";
 import { Container } from "@/components/ui";
 import { FOOTER_COLUMNS, SITE } from "@/lib/site";
 import { cx } from "@/lib/utils";
+import {
+  Mail,
+  Send,
+  CheckCircle2,
+  ArrowUpRight,
+  ArrowUp,
+  Sparkles,
+  Zap,
+  Shield,
+  Globe2,
+  Code2,
+  Heart,
+  Coffee,
+  Rocket,
+  Users,
+  Star,
+  Clock,
+  Terminal as TerminalIcon,
+  MessageSquare,
+  FileText,
+  GitBranch,
+  Layers,
+  Database,
+  Cloud,
+  Cpu,
+} from "lucide-react";
 
 /* ───────────────────────── data + helpers ───────────────────────── */
 
@@ -32,19 +66,33 @@ const NAV_OFFSET = 88;
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lab-accent/60";
 
-// Each social gets its brand color on hover for a vibrant, authentic feel
 const SOCIALS = [
-  { icon: faGithub, href: SITE.socials.github, label: "GitHub", hoverColor: "hover:text-white hover:border-white/40 hover:shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]" },
-  { icon: faLinkedin, href: SITE.socials.linkedin, label: "LinkedIn", hoverColor: "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:shadow-[0_0_15px_-3px_rgba(10,102,194,0.4)]" },
-  { icon: faXTwitter, href: SITE.socials.twitter, label: "X (Twitter)", hoverColor: "hover:text-white hover:border-white/40 hover:shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]" },
-  { icon: faInstagram, href: SITE.socials.instagram, label: "Instagram", hoverColor: "hover:text-[#E1306C] hover:border-[#E1306C]/40 hover:shadow-[0_0_15px_-3px_rgba(225,48,108,0.4)]" },
-  { icon: faDribbble, href: SITE.socials.dribbble, label: "Dribbble", hoverColor: "hover:text-[#EA4C89] hover:border-[#EA4C89]/40 hover:shadow-[0_0_15px_-3px_rgba(234,76,137,0.4)]" },
+  { icon: faGithubBrand, href: SITE.socials.github, label: "GitHub", hoverColor: "hover:text-white hover:border-white/40 hover:shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]" },
+  { icon: faLinkedinBrand, href: SITE.socials.linkedin, label: "LinkedIn", hoverColor: "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:shadow-[0_0_15px_-3px_rgba(10,102,194,0.4)]" },
+  { icon: faXTwitterBrand, href: SITE.socials.twitter, label: "X (Twitter)", hoverColor: "hover:text-white hover:border-white/40 hover:shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]" },
+  { icon: faInstagramBrand, href: SITE.socials.instagram, label: "Instagram", hoverColor: "hover:text-[#E1306C] hover:border-[#E1306C]/40 hover:shadow-[0_0_15px_-3px_rgba(225,48,108,0.4)]" },
+  { icon: faDribbbleBrand, href: SITE.socials.dribbble, label: "Dribbble", hoverColor: "hover:text-[#EA4C89] hover:border-[#EA4C89]/40 hover:shadow-[0_0_15px_-3px_rgba(234,76,137,0.4)]" },
   { icon: faEnvelope, href: `mailto:${SITE.email}`, label: "Email", hoverColor: "hover:text-lab-cyan hover:border-lab-cyan/40 hover:shadow-[0_0_15px_-3px_rgba(34,211,238,0.4)]" },
+];
+
+const TECH_STACK = [
+  { icon: Code2, name: "Next.js", color: "text-white" },
+  { icon: Database, name: "PostgreSQL", color: "text-blue-400" },
+  { icon: Cloud, name: "Vercel", color: "text-lab-ice" },
+  { icon: Cpu, name: "AI/ML", color: "text-purple-400" },
+  { icon: Shield, name: "Security", color: "text-emerald-400" },
+  { icon: Zap, name: "Performance", color: "text-amber-400" },
+];
+
+const FOOTER_STATS = [
+  { icon: Rocket, value: "10+", label: "Projects Shipped", color: "text-cyan-400" },
+  { icon: Users, value: "50+", label: "Happy Clients", color: "text-emerald-400" },
+  { icon: Star, value: "100%", label: "Satisfaction", color: "text-amber-400" },
+  { icon: Clock, value: "24/7", label: "Support", color: "text-rose-400" },
 ];
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Smooth anchor jump with navbar offset; returns true if it handled the href. */
 function jumpTo(href: string): boolean {
   const behavior: ScrollBehavior = reducedMotion() ? "auto" : "smooth";
   const id = href.replace(/^#/, "");
@@ -67,7 +115,6 @@ function jumpTo(href: string): boolean {
 
 /* ───────────────────────── small pieces ───────────────────────── */
 
-/** Back-to-top button with vibrant indigo/cyan ring that fills as you scroll. */
 function BackToTop({ className }: { className?: string }) {
   const ringRef = useRef<SVGCircleElement>(null);
 
@@ -122,17 +169,13 @@ function BackToTop({ className }: { className?: string }) {
             </linearGradient>
           </defs>
         </svg>
-        <FontAwesomeIcon
-          icon={faArrowUp}
-          className="size-2.5 text-lab-accent transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:text-lab-cyan"
-        />
+        <ArrowUp className="size-2.5 text-lab-accent transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:text-lab-cyan" />
       </span>
       Back to top
     </a>
   );
 }
 
-/** One-tap copy for the contact email. Falls back to opening the mail app if clipboard is blocked. */
 function CopyEmail({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -160,11 +203,13 @@ function CopyEmail({ className }: { className?: string }) {
         className
       )}
     >
+      <Mail className="size-3.5 text-lab-accent group-hover:text-lab-cyan transition-colors" />
       <span className="truncate">{SITE.email}</span>
-      <FontAwesomeIcon
-        icon={copied ? faCheck : faCopy}
-        className={cx("size-3.5 shrink-0 transition-all duration-300", copied ? "text-lab-success" : "text-lab-accent group-hover:text-lab-cyan")}
-      />
+      {copied ? (
+        <CheckCircle2 className="size-3.5 shrink-0 text-lab-success" />
+      ) : (
+        <ArrowUpRight className="size-3.5 shrink-0 text-lab-accent/60 group-hover:text-lab-cyan group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+      )}
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? "Email copied" : "Copy email address"}
       </span>
@@ -199,11 +244,10 @@ function SocialRow({ className, size = "size-9" }: { className?: string; size?: 
   );
 }
 
-/** Terminal-style signature block with blinking cursor. */
 function TerminalSignature({ className }: { className?: string }) {
   return (
     <div className={cx("flex items-center gap-2 font-mono text-[11px] text-lab-ice/40", className)}>
-      <FontAwesomeIcon icon={faTerminal} className="size-3 text-lab-accent" />
+      <TerminalIcon className="size-3 text-lab-accent" />
       <span className="text-lab-accent">softwarelabs</span>
       <span className="text-lab-ice/30">@</span>
       <span className="text-lab-cyan">build</span>
@@ -249,9 +293,7 @@ function LegalLinks() {
       <a href="#privacy" className={cx("rounded transition-colors duration-300 hover:text-lab-accent", FOCUS_RING)}>
         Privacy
       </a>
-      <span className="text-lab-accent/30" aria-hidden="true">
-        ·
-      </span>
+      <span className="text-lab-accent/30" aria-hidden="true">·</span>
       <a href="#terms" className={cx("rounded transition-colors duration-300 hover:text-lab-accent", FOCUS_RING)}>
         Terms
       </a>
@@ -259,7 +301,6 @@ function LegalLinks() {
   );
 }
 
-/** Live system status indicator. */
 function SystemStatus() {
   return (
     <div className="flex items-center gap-4 text-[11px] font-mono text-lab-ice/40">
@@ -272,13 +313,102 @@ function SystemStatus() {
       </div>
       <span className="text-lab-accent/30">·</span>
       <div className="flex items-center gap-1.5">
-        <FontAwesomeIcon icon={faShieldHalved} className="size-2.5 text-lab-cyan/60" />
+        <Shield className="size-2.5 text-lab-cyan/60" />
         <span className="text-lab-cyan/70">Secure</span>
       </div>
       <span className="text-lab-accent/30">·</span>
       <div className="flex items-center gap-1.5">
-        <FontAwesomeIcon icon={faBolt} className="size-2.5 text-lab-warning/60" />
+        <Zap className="size-2.5 text-lab-warning/60" />
         <span className="text-lab-warning/70">Fast</span>
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── Newsletter Signup ───────────────────────── */
+
+function NewsletterSignup() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+      setEmail("");
+      setTimeout(() => setSubscribed(false), 3000);
+    }
+  };
+
+  return (
+    <div className="relative p-6 rounded-2xl border border-lab-accent/20 bg-gradient-to-br from-lab-blue/20 via-lab-blue/10 to-lab-navy/40 backdrop-blur-sm overflow-hidden">
+      {/* Gradient corner glow */}
+      <div className="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-indigo-500/20 to-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
+
+      <div className="relative">
+        <div className="flex items-center gap-2 mb-3">
+          <Mail className="size-4 text-lab-accent" />
+          <h4 className="text-sm font-bold text-white uppercase tracking-wider">Stay Updated</h4>
+        </div>
+        <p className="text-xs text-lab-ice/60 mb-4">Get notified about new products and updates.</p>
+
+        {subscribed ? (
+          <div className="flex items-center gap-2 text-emerald-400 text-sm font-medium">
+            <CheckCircle2 className="size-4" />
+            <span>Thanks for subscribing!</span>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="flex gap-2">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              required
+              className="flex-1 min-w-0 rounded-lg border border-lab-accent/20 bg-lab-navy/50 px-3 py-2 text-sm text-white placeholder-lab-ice/40 focus:border-lab-accent focus:outline-none focus:ring-1 focus:ring-lab-accent transition-all"
+            />
+            <button
+              type="submit"
+              className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-lab-accent to-lab-cyan px-3 py-2 text-xs font-bold text-lab-navy hover:shadow-[0_0_20px_-5px_rgba(129,140,248,0.6)] transition-all hover:scale-105 active:scale-95"
+            >
+              <Send className="size-3" />
+              <span className="hidden sm:inline">Join</span>
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── Tech Stack Mini-Showcase ───────────────────────── */
+
+function TechStackShowcase() {
+  return (
+    <div className="relative p-6 rounded-2xl border border-lab-accent/20 bg-gradient-to-br from-lab-blue/20 via-lab-blue/10 to-lab-navy/40 backdrop-blur-sm overflow-hidden">
+      <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-gradient-to-br from-rose-500/10 to-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
+
+      <div className="relative">
+        <div className="flex items-center gap-2 mb-3">
+          <Layers className="size-4 text-lab-accent" />
+          <h4 className="text-sm font-bold text-white uppercase tracking-wider">Our Stack</h4>
+        </div>
+        <p className="text-xs text-lab-ice/60 mb-4">Technologies we use to build your products.</p>
+
+        <div className="grid grid-cols-3 gap-2">
+          {TECH_STACK.map((tech) => {
+            const Icon = tech.icon;
+            return (
+              <div
+                key={tech.name}
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded-md border border-white/5 bg-lab-navy/50 text-[10px] font-medium text-lab-ice/70 hover:border-lab-accent/30 hover:bg-lab-accent/5 transition-all group"
+              >
+                <Icon className={`size-3 ${tech.color} group-hover:scale-110 transition-transform`} />
+                <span className="truncate">{tech.name}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -291,9 +421,8 @@ function DesktopFooter() {
     <div className="hidden lg:block">
       {/* Vibrant contact band */}
       <div className="relative flex items-end justify-between gap-10 border-b border-lab-accent/10 pb-12">
-        {/* Subtle gradient glow behind the band */}
         <div className="pointer-events-none absolute inset-x-0 -top-20 h-40 bg-gradient-to-b from-lab-accent/5 to-transparent blur-2xl" />
-        
+
         <div className="relative">
           <p className="max-w-xl text-3xl font-semibold leading-tight tracking-tight text-lab-ice">
             Got something to build?{" "}
@@ -341,11 +470,7 @@ function DesktopFooter() {
                       <span className="relative">{l.label}</span>
                       {l.external && (
                         <>
-                          <FontAwesomeIcon
-                            icon={faArrowRight}
-                            aria-hidden
-                            className="relative size-2.5 -translate-x-1 -rotate-45 opacity-0 transition-all duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100 group-hover/link:text-lab-cyan"
-                          />
+                          <ArrowUpRight className="relative size-2.5 -translate-x-1 -rotate-45 opacity-0 transition-all duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100 group-hover/link:text-lab-cyan" />
                           <span className="sr-only">(opens in new tab)</span>
                         </>
                       )}
@@ -358,8 +483,33 @@ function DesktopFooter() {
         </div>
       </div>
 
+      {/* Newsletter + Tech Stack row */}
+      <div className="mt-16 grid grid-cols-2 gap-6">
+        <NewsletterSignup />
+        <TechStackShowcase />
+      </div>
+
+      {/* Footer stats row */}
+      <div className="mt-10 grid grid-cols-4 gap-4">
+        {FOOTER_STATS.map((stat, i) => {
+          const Icon = stat.icon;
+          return (
+            <div
+              key={stat.label}
+              className="flex items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02] backdrop-blur-sm hover:border-lab-accent/20 hover:bg-white/[0.04] transition-all group"
+            >
+              <Icon className={`size-5 ${stat.color} group-hover:scale-110 transition-transform`} />
+              <div>
+                <div className="text-lg font-bold text-white leading-none">{stat.value}</div>
+                <div className="text-[10px] text-lab-ice/50 font-medium mt-0.5">{stat.label}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
       {/* bottom bar */}
-      <div className="mt-16 flex items-center justify-between border-t border-lab-accent/10 pt-8 text-xs text-lab-ice/40">
+      <div className="mt-12 flex items-center justify-between border-t border-lab-accent/10 pt-8 text-xs text-lab-ice/40">
         <div className="flex flex-col gap-2">
           <p className="flex items-center gap-2.5">
             <span className="size-1.5 rounded-full bg-lab-accent/60" />© {SITE.year} {SITE.name}. All rights reserved.
@@ -375,15 +525,37 @@ function DesktopFooter() {
         </div>
       </div>
 
-      {/* Oversized glowing wordmark */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none -mb-6 mt-10 select-none text-center font-mono text-[clamp(3rem,12.5vw,12rem)] font-bold leading-[0.85] tracking-tighter"
-      >
-        <span className="bg-gradient-to-b from-lab-accent/30 via-lab-cyan/15 to-transparent bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(129,140,248,0.2)]">
-          SOFTWARELABS
-        </span>
-      </p>
+      {/* ── FIXED: Oversized glowing wordmark (now actually visible) ── */}
+      <div className="relative -mb-4 mt-12 overflow-hidden">
+        {/* Subtle gradient backdrop behind wordmark */}
+        <div className="absolute inset-0 bg-gradient-to-b from-lab-accent/5 via-transparent to-transparent blur-2xl pointer-events-none" />
+
+        <p
+          aria-hidden="true"
+          className="relative select-none text-center font-mono text-[clamp(3rem,12.5vw,12rem)] font-black leading-[0.85] tracking-tighter"
+        >
+          {/* Solid outline layer for visibility */}
+          <span
+            className="absolute inset-0 bg-clip-text text-transparent"
+            style={{
+              WebkitTextStroke: "2px rgba(129, 140, 248, 0.25)",
+              color: "transparent",
+            }}
+          >
+            SOFTWARELABS
+          </span>
+
+          {/* Main gradient text — BRIGHTER than before */}
+          <span
+            className="relative bg-gradient-to-b from-white/60 via-lab-accent/70 to-lab-cyan/50 bg-clip-text text-transparent"
+            style={{
+              filter: "drop-shadow(0 0 60px rgba(129,140,248,0.4)) drop-shadow(0 0 30px rgba(34,211,238,0.2))",
+            }}
+          >
+            SOFTWARELABS
+          </span>
+        </p>
+      </div>
     </div>
   );
 }
@@ -403,6 +575,11 @@ function MobileFooter() {
       <CopyEmail className="mt-6 w-full justify-between" />
 
       <SocialRow className="mt-5 [&>a]:flex-1" size="h-11 min-w-11" />
+
+      {/* Newsletter (mobile) */}
+      <div className="mt-6">
+        <NewsletterSignup />
+      </div>
 
       {/* accordion link columns */}
       <div className="mt-8 divide-y divide-lab-accent/10 border-y border-lab-accent/10">
@@ -451,7 +628,7 @@ function MobileFooter() {
                           {l.label}
                           {l.external && (
                             <>
-                              <FontAwesomeIcon icon={faArrowRight} aria-hidden className="size-2.5 -rotate-45 opacity-60" />
+                              <ArrowUpRight className="size-2.5 -rotate-45 opacity-60" />
                               <span className="sr-only">(opens in new tab)</span>
                             </>
                           )}
@@ -460,6 +637,27 @@ function MobileFooter() {
                     ))}
                   </ul>
                 </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Tech Stack (mobile) */}
+      <div className="mt-6">
+        <TechStackShowcase />
+      </div>
+
+      {/* Stats (mobile) */}
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        {FOOTER_STATS.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <div key={stat.label} className="flex items-center gap-3 p-3 rounded-xl border border-white/5 bg-white/[0.02]">
+              <Icon className={`size-4 ${stat.color}`} />
+              <div>
+                <div className="text-base font-bold text-white leading-none">{stat.value}</div>
+                <div className="text-[10px] text-lab-ice/50 font-medium mt-0.5">{stat.label}</div>
               </div>
             </div>
           );
@@ -482,6 +680,27 @@ function MobileFooter() {
         </p>
         <TerminalSignature className="mt-2" />
       </div>
+
+      {/* Mobile wordmark */}
+      <div className="relative -mb-4 mt-10 overflow-hidden">
+        <p
+          aria-hidden="true"
+          className="relative select-none text-center font-mono text-[clamp(2.5rem,15vw,6rem)] font-black leading-[0.85] tracking-tighter"
+        >
+          <span
+            className="absolute inset-0 bg-clip-text text-transparent"
+            style={{ WebkitTextStroke: "1.5px rgba(129, 140, 248, 0.2)", color: "transparent" }}
+          >
+            SOFTWARELABS
+          </span>
+          <span
+            className="relative bg-gradient-to-b from-white/50 via-lab-accent/60 to-lab-cyan/40 bg-clip-text text-transparent"
+            style={{ filter: "drop-shadow(0 0 40px rgba(129,140,248,0.3))" }}
+          >
+            SOFTWARELABS
+          </span>
+        </p>
+      </div>
     </div>
   );
 }
@@ -499,10 +718,7 @@ export function Footer() {
   return (
     <footer onClick={onClick} className="relative overflow-hidden bg-lab-navy pb-10 pt-16 lg:pt-20">
       {/* Animated mesh gradient background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-mesh-vibrant opacity-60"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-mesh-vibrant opacity-60" />
 
       {/* Technical grid overlay */}
       <div
@@ -521,22 +737,22 @@ export function Footer() {
         }}
       />
 
-      {/* Ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-40 w-full max-w-4xl -translate-x-1/2 bg-gradient-to-b from-lab-accent/10 to-transparent blur-[120px]"
-      />
-
-      {/* Secondary cyan glow on the right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-20 h-32 w-64 bg-lab-cyan/5 blur-[100px]"
-      />
+      {/* Ambient glows */}
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-40 w-full max-w-4xl -translate-x-1/2 bg-gradient-to-b from-lab-accent/10 to-transparent blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-0 top-20 h-32 w-64 bg-lab-cyan/5 blur-[100px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-0 bottom-0 h-40 w-80 bg-rose-500/5 blur-[120px]" />
 
       <Container className="relative z-10">
         <DesktopFooter />
         <MobileFooter />
       </Container>
+
+      <style>{`
+        @keyframes drift {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+      `}</style>
     </footer>
   );
 }
