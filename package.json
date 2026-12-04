@@ -19,7 +19,7 @@
     "@icons-pack/react-simple-icons": "^13.16.0",
     "cmdk": "^1.1.1",
     "framer-motion": "^14.14.0",
-    "lucide-react": "^1.78.0",
+    "lucide-react": "^1.81.0",
     "next": "^16.4.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -27,7 +27,7 @@
     "simple-icons": "^16.38.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "autoprefixer": "^10.7.0",
