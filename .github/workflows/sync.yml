@@ -14,21 +14,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Push to organization
+      - name: Push to organization repository
         env:
           TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
-          test -n "$TOKEN" || {
+          set -euo pipefail
+
+          if [ -z "$TOKEN" ]; then
             echo "SYNC_TOKEN is missing!"
             exit 1
-          }
+          fi
 
           git remote add organization \
             https://github.com/SoftwareLabsCHD/softwarelabs.git
 
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w 0)" \
-            push organization HEAD:main
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w 0)
+
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            push -o ci.skip organization HEAD:main
