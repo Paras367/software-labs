@@ -1,5 +1,5 @@
 
-name: Sync Personal to Organization
+name: Bidirectional Repository Sync
 
 on:
   push:
@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: bidirectional-sync-main
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -17,10 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Push to organization repository
+      - name: Bidirectional Sync
         env:
           TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
@@ -31,10 +36,60 @@ jobs:
             exit 1
           fi
 
+          # Prevent workflow-generated merge commits from
+          # triggering another synchronization cycle.
+          if git log -1 --format=%B | grep -Fq '[bidirectional-sync]'; then
+            echo "Sync-generated commit detected. Skipping."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add personal \
+            https://github.com/paras367/software-labs.git
+
           git remote add organization \
             https://github.com/SoftwareLabsCHD/softwarelabs.git
 
           AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w 0)
 
-          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
-            push -o ci.skip organization HEAD:main
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $AUTH"
+
+          # Retry if either repository receives another push
+          # while synchronization is running.
+          for attempt in 1 2 3 4 5; do
+            echo "Sync attempt: $attempt"
+
+            git fetch personal main
+            git fetch organization main
+
+            # Merge personal history.
+            git merge --no-edit --allow-unrelated-histories \
+              -m "[bidirectional-sync] Merge personal changes" \
+              personal/main || {
+                echo "Merge conflict with personal repository."
+                exit 1
+              }
+
+            # Merge organization history.
+            git merge --no-edit --allow-unrelated-histories \
+              -m "[bidirectional-sync] Merge organization changes" \
+              organization/main || {
+                echo "Merge conflict with organization repository."
+                exit 1
+              }
+
+            # Push the same combined history to both repositories.
+            if git push personal HEAD:main && \
+               git push organization HEAD:main; then
+              echo "Both repositories synchronized successfully!"
+              exit 0
+            fi
+
+            echo "Push rejected. Fetching latest changes and retrying..."
+          done
+
+          echo "Synchronization failed after 5 attempts."
+          exit 1
