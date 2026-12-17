@@ -1,0 +1,393 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base & Variables                                                    */
+/* ------------------------------------------------------------------ */
+:root {
+  /* ── Base Backgrounds ── */
+  --lab-navy: #0b2545;
+  --lab-blue: #134074;
+  
+  /* ── Text Colors ── */
+  --lab-ice: #f1f5f9;        /* Brighter, cleaner off-white */
+  --lab-slate: #94a3b8;      /* Muted text for descriptions */
+
+  /* ── Vibrant Primary Accents ── */
+  --lab-accent: #818cf8;     /* Electric Indigo */
+  --lab-accent-rgb: 129, 140, 248; 
+  
+  --lab-cyan: #22d3ee;       /* Vibrant Cyan */
+  --lab-cyan-rgb: 34, 211, 238;
+
+  /* ── Semantic/Status Colors ── */
+  --lab-success: #10b981;    /* Emerald Green */
+  --lab-success-rgb: 16, 185, 129;
+
+  --lab-warning: #f59e0b;    /* Amber/Orange */
+  --lab-warning-rgb: 245, 158, 11;
+
+  --lab-danger: #f43f5e;     /* Rose Red */
+  --lab-danger-rgb: 244, 63, 94;
+
+  /* ── Glow & Gradient Helpers ── */
+  --lab-glow: rgba(129, 140, 248, 0.4);
+  --lab-glow-cyan: rgba(34, 211, 238, 0.3);
+  
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base Reset & Typography                                             */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background: var(--lab-navy);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-lab-navy font-sans text-lab-ice antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01", "liga"; /* Premium font features (works great with Inter/Geist) */
+  overflow-x: hidden;
+  text-wrap: pretty; /* Prevents orphaned words in paragraphs */
+  
+  /* Subtle noise texture for premium tactile feel */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(var(--lab-accent-rgb), 0.35);
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(var(--lab-accent-rgb), 0.6);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lab-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px rgba(var(--lab-accent-rgb), 0.15);
+}
+
+.on-light :focus-visible {
+  outline-color: var(--lab-blue);
+}
+
+
+  @layer utilities {
+  /* Vibrant Mesh Background (Use on Hero sections) */
+  .bg-mesh-vibrant {
+    background-color: var(--lab-navy);
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(129, 140, 248, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(34, 211, 238, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(129, 140, 248, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(34, 211, 238, 0.1) 0px, transparent 50%);
+  }
+
+  /* Vibrant Border Glow (Use on featured cards) */
+  .border-glow-accent {
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    box-shadow: 0 0 15px -3px rgba(129, 140, 248, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Vibrant Text Gradient (Use on key headings) */
+  .text-gradient-vibrant {
+    background: linear-gradient(135deg, #f1f5f9 0%, #818cf8 40%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(129, 140, 248, 0.4));
+  }
+}
+/* ------------------------------------------------------------------ */
+/* Custom Scrollbar (Ultra-Premium Dark Theme)                         */
+/* ------------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--lab-accent-rgb), 0.2);
+  border-radius: 999px;
+  border: 2px solid var(--lab-navy);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--lab-accent-rgb), 0.5);
+  box-shadow: 0 0 8px rgba(var(--lab-accent-rgb), 0.4);
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--lab-accent-rgb), 0.3) transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Technical surfaces & Utilities                                      */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(rgba(var(--lab-accent-rgb), 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--lab-accent-rgb), 0.08) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  
+  .bg-grid-light {
+    background-image:
+      linear-gradient(rgba(11, 37, 69, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 37, 69, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(var(--lab-accent-rgb), 0.2) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-crosshair {
+    background-image:
+      linear-gradient(rgba(var(--lab-accent-rgb), 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--lab-accent-rgb), 0.1) 1px, transparent 1px),
+      linear-gradient(rgba(var(--lab-accent-rgb), 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--lab-accent-rgb), 0.05) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    background-position: -1px -1px;
+  }
+
+  /* Animated Mesh Gradient Background */
+  .bg-mesh {
+    background-color: var(--lab-navy);
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(var(--lab-accent-rgb), 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(var(--lab-cyan-rgb), 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(var(--lab-accent-rgb), 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(var(--lab-cyan-rgb), 0.15) 0px, transparent 50%);
+    background-size: 200% 200%;
+    animation: mesh-move 15s ease infinite alternate;
+  }
+
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, #000 25%, transparent 78%);
+  }
+  
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+  
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+
+  /* Premium Text Gradient with subtle glow */
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--lab-ice) 0%, var(--lab-accent) 50%, var(--lab-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(var(--lab-accent-rgb), 0.3));
+  }
+
+  /* Text Glow Utility */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(var(--lab-accent-rgb), 0.5), 0 0 40px rgba(var(--lab-accent-rgb), 0.2);
+  }
+
+  /* Ultra-Premium Glassmorphism */
+  .glass {
+    background: rgba(11, 37, 69, 0.6);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 4px 24px -1px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Shimmer effect for loading states */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Dynamic Radial Glow (Indigo + Cyan mix) */
+  .glow-field {
+    background:
+      radial-gradient(60% 55% at 78% 28%, rgba(var(--lab-accent-rgb), 0.2), transparent 70%),
+      radial-gradient(50% 45% at 8% 92%, rgba(var(--lab-cyan-rgb), 0.15), transparent 72%),
+      radial-gradient(40% 40% at 50% 50%, rgba(19, 64, 116, 0.85), transparent 72%);
+  }
+
+  /* Very slow drifting gradient sheen */
+  .sheen {
+    background-image: linear-gradient(
+      120deg,
+      rgba(19, 64, 116, 0.55),
+      rgba(11, 37, 69, 0) 38%,
+      rgba(var(--lab-accent-rgb), 0.15) 68%,
+      rgba(19, 64, 116, 0.5)
+    );
+    background-size: 220% 220%;
+    animation: sheen 8s ease infinite;
+  }
+
+  /* Subtle Scanlines (CRT/Lab Monitor Effect) */
+  .scanlines::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.08) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* Crop marks — two opposite corners, like a printed blueprint */
+  .crop {
+    position: relative;
+  }
+  .crop::before,
+  .crop::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--lab-accent);
+    pointer-events: none;
+    transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  }
+  .crop::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+    border-top-left-radius: 6px;
+  }
+  .crop::after {
+    right: -1px;
+    bottom: -1px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+    border-bottom-right-radius: 6px;
+  }
+  .crop:hover::before,
+  .crop:hover::after {
+    width: 22px;
+    height: 22px;
+    border-color: var(--lab-cyan);
+  }
+
+  /* Measuring-tape ruler used as a section edge */
+  .ruler {
+    height: 12px;
+    background-image:
+      linear-gradient(90deg, currentColor 1px, transparent 1px),
+      linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: 8px 5px, 40px 12px;
+    background-repeat: repeat-x;
+    background-position: 0 100%, 0 100%;
+    opacity: 0.4;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Animations                                                          */
+/* ------------------------------------------------------------------ */
+@keyframes sheen {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes mesh-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(var(--lab-accent-rgb), 0.4); }
+  50% { box-shadow: 0 0 25px rgba(var(--lab-accent-rgb), 0.7), 0 0 10px rgba(var(--lab-cyan-rgb), 0.3); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal (progressive enhancement — content is visible w/o JS) */
+/* ------------------------------------------------------------------ */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
