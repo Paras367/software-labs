@@ -3,8 +3,7 @@ name: Sync Organization to Personal
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,16 +14,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Sync to personal
+      - name: Push to personal
         env:
           TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
-          git remote add personal \
-            https://x-access-token:${TOKEN}@github.com/paras367/software-labs.git
+          test -n "$TOKEN" || {
+            echo "SYNC_TOKEN is missing!"
+            exit 1
+          }
 
-          git push personal HEAD:main
+          git remote add personal \
+            https://github.com/paras367/software-labs.git
+
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w 0)" \
+            push personal HEAD:main
