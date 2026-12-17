@@ -1,0 +1,30 @@
+
+name: Sync Personal to Organization
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync to organization
+        env:
+          TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          git remote add organization \
+            https://x-access-token:${TOKEN}@github.com/SoftwareLabsCHD/softwarelabs.git
+
+          git push organization HEAD:main
