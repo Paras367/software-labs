@@ -1,4 +1,10 @@
 <h1 align="center">
+  <img
+    src="https://softwarelabs.vercel.app/icon.svg"
+    alt="SOFTWARELABS Logo"
+    width="120"
+  />
+  <br />
   SOFTWARELABS
 </h1>
 
@@ -10,6 +16,7 @@
     />
   </a>
 </h3>
+
 
 <p align="center">
   <strong>ENGINEERING LAB // DEVELOPER-FIRST SOFTWARE</strong>
@@ -268,6 +275,7 @@ softwarelabs@build:~$ ship --production
 ✓ Architecture complete
 ✓ Tests passing
 ✓ Production ready
+
 ```
 
 <strong>SOFTWARELABS</strong>
